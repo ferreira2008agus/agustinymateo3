@@ -1,0 +1,38 @@
+/*1*/create view nombre_cliente as
+select nombre , apellido
+from Cliente;
+
+ /*2*/insert into nombre_cliente
+values ("agustin","ferreira");
+
+ /*3*/ drop view nombre_cliente;
+
+ /*4*/ create view prod_vic as
+ select * from producto where marca = "BIC"
+
+/*5*/ CREATE VIEW porteños AS
+SELECT * FROM clientes
+WHERE localidad IN (
+SELECT id FROM ciudades
+WHERE provincia IN (SELECT id FROM provincias
+WHERE nombre IN ('Ciudad Autonoma de Buenos Aires','Buenos Aires')))
+
+/*6*/CREATE OR REPLACE VIEW porteños AS 
+SELECT * FROM clientes 
+WHERE localidad IN (SELECT id FROM ciudades 
+WHERE provincia = (SELECT id FROM provincias
+WHERE nombre = 'Ciudad Autonoma de Buenos Aires'
+
+/*7*/ create view mayor100 as
+select * from prodcutos
+where precio > 100;
+
+/*8*/ create view punto8 as
+select cl.nombre , c.nombre from clientes cl 
+join ciudades c on cl.localidad = c.id;
+
+/*9*/ create view punto9 as 
+select c.nombre as localidad, p.nombre as provincia from ciudades c join provincias p on c.provincia = p.id
+
+/*10*/ create view comprareciente as
+select 
