@@ -35,4 +35,4 @@ join ciudades c on cl.localidad = c.id;
 select c.nombre as localidad, p.nombre as provincia from ciudades c join provincias p on c.provincia = p.id
 
 /*10*/ create view comprareciente as
-select 
+select c.nombre , max(co.fecha) from clientes c join compras co on c.id = co.cliente gruop by c.nombre;
